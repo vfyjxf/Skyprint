@@ -1,0 +1,46 @@
+plugins {
+    id 'dev.vfyjxf.skyprint.java-conventions'
+    id 'net.neoforged.moddev'
+}
+
+dependencies {
+    implementation project(':blueprint-core')
+    implementation project(':blueprint-api')
+    testImplementation "net.neoforged:testframework:${providers.gradleProperty('neoforge_version').get()}"
+}
+
+neoForge {
+    version = providers.gradleProperty('neoforge_version').get()
+    validateAccessTransformers = true
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('runs/server')
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('runs/gameTestServer')
+        }
+    }
+
+    mods {
+        blueprint {
+            sourceSet sourceSets.main
+        }
+    }
+
+    unitTest {
+        enable()
+        testedMod = mods.blueprint
+    }
+}
+
+dependencies {
+    additionalRuntimeClasspath project(':blueprint-core')
+    additionalRuntimeClasspath project(':blueprint-api')
+}

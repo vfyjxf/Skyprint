@@ -1,0 +1,7 @@
+plugins {
+    id 'dev.vfyjxf.skyprint.java-conventions'
+}
+
+dependencies {
+    api project(':blueprint-core')
+}

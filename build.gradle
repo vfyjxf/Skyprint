@@ -1,0 +1,26 @@
+plugins {
+    id 'net.neoforged.moddev' apply false
+    id 'jacoco'
+    id 'com.diffplug.spotless'
+}
+
+group = providers.gradleProperty('mod_group_id').get()
+version = providers.gradleProperty('mod_version').get()
+
+spotless {
+    groovyGradle {
+        target '*.gradle'
+        leadingTabsToSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+tasks.register('coverageReport') {
+    group = 'verification'
+    description = 'Runs tests and writes JaCoCo coverage reports for all modules.'
+    dependsOn ':blueprint-core:jacocoTestReport',
+            ':blueprint-api:jacocoTestReport',
+            ':blueprint-testkit:jacocoTestReport',
+            ':blueprint-neoforge:jacocoTestReport'
+}

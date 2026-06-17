@@ -1,0 +1,37 @@
+plugins {
+    id 'groovy-gradle-plugin'
+    id 'com.diffplug.spotless' version '7.2.1'
+}
+
+repositories {
+    gradlePluginPortal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.diffplug.spotless:spotless-plugin-gradle:7.2.1'
+}
+
+spotless {
+    groovy {
+        target 'src/**/*.groovy'
+        leadingTabsToSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+    groovyGradle {
+        target '*.gradle'
+        leadingTabsToSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+gradlePlugin {
+    plugins {
+        skyprintJavaConventions {
+            id = 'dev.vfyjxf.skyprint.java-conventions'
+            implementationClass = 'dev.vfyjxf.skyprint.gradle.SkyprintJavaConventionsPlugin'
+        }
+    }
+}

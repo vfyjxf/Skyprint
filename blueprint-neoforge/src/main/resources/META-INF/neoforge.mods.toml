@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "blueprint"
+version = "${file.jarVersion}"
+displayName = "Blueprint"
+description = "Factory-style blueprint capture, validation, planning, and placement foundation."
+authors = "Blueprint contributors"
+
+[[dependencies.blueprint]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.blueprint]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

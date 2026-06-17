@@ -1,0 +1,35 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            name = 'NeoForged'
+            url = uri('https://maven.neoforged.net/releases')
+        }
+        mavenCentral()
+    }
+    plugins {
+        id 'com.diffplug.spotless' version '7.2.1'
+    }
+}
+
+plugins {
+    id 'net.neoforged.moddev.repositories' version '2.0.141'
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven {
+            name = 'NeoForged'
+            url = uri('https://maven.neoforged.net/releases')
+        }
+    }
+}
+
+rootProject.name = 'blueprint'
+
+include 'blueprint-core'
+include 'blueprint-api'
+include 'blueprint-testkit'
+include 'blueprint-neoforge'
